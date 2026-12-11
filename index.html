@@ -8,12 +8,13 @@
   <title>הכנה למבחן 2 במתמטיקה | כיתה ז׳</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="practice.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=topics-1">
   <script src="drawings.js" defer></script>
   <script src="numbers.js" defer></script>
   <script src="geometry.js" defer></script>
   <script src="exams.js" defer></script>
-  <script src="practice.js" defer></script>
+  <script src="topics.js?v=topics-1" defer></script>
+  <script src="practice.js?v=topics-1" defer></script>
 </head>
 <body>
   <header class="site-mast">
@@ -33,11 +34,11 @@
         <h1 id="page-title">מתכוננים למבחן 2</h1>
         <p class="intro-copy">מתרגלים מספרים מכוונים, מערכת צירים וזוויות. אחרי כל תשובה אפשר לראות את דרך הפתרון.</p>
       </section>
-      <a class="infinite-card" href="?exam=mixed" data-exam="mixed" aria-label="תרגול אינסופי, התחלת תרגול">
+      <a class="infinite-card" href="?exam=mixed" data-exam="mixed" aria-label="תרגול אינסופי, בחירת תרגול">
         <span class="infinite-content">
           <span class="infinite-heading">תרגול אינסופי</span>
-          <span class="infinite-detail">בכל פעם שאלה חדשה, בקצב שלכם.</span>
-          <span class="infinite-action">התחלת תרגול <span aria-hidden="true">←</span></span>
+          <span class="infinite-detail">בוחרים נושא אחד או משלבים שאלות מכל הנושאים.</span>
+          <span class="infinite-action">בחירת תרגול <span aria-hidden="true">←</span></span>
         </span>
         <svg class="infinite-art" viewBox="0 0 140 135" aria-hidden="true" focusable="false">
           <g fill="none" stroke="currentColor" opacity=".3" stroke-width="1">
@@ -75,6 +76,29 @@
       </ul>
     </section>
     <p class="public-note">התרגול פתוח לכולם ואינו דורש הרשמה.</p>
+  </main>
+  <main id="endless-picker" class="catalogue endless-menu" aria-labelledby="endless-title" hidden>
+    <a class="menu-back" href="./index.html">חזרה למסך הפתיחה</a>
+    <p class="eyebrow"><span aria-hidden="true"></span> הכנה למבחן 2</p>
+    <h1 id="endless-title">תרגול אינסופי</h1>
+    <p class="intro-copy">איך תרצו לתרגל?</p>
+    <ul class="mode-list">
+      <li><a href="?exam=mixed&amp;topic=choose" data-topic="choose" class="test-card">
+        <span class="test-copy"><strong>לפי נושא</strong><small>בוחרים נושא ומתרגלים רק אותו.</small></span><span class="card-arrow" aria-hidden="true">←</span></a></li>
+      <li><a href="?exam=mixed&amp;topic=all" data-topic="all" class="test-card">
+        <span class="test-copy"><strong>כל הנושאים</strong><small>פותרים שאלות מנושאים שונים, בזו אחר זו.</small></span><span class="card-arrow" aria-hidden="true">←</span></a></li>
+    </ul>
+  </main>
+  <main id="endless-topics" class="catalogue endless-menu" aria-labelledby="topic-title" hidden>
+    <a class="menu-back" href="?exam=mixed">חזרה לבחירת תרגול</a>
+    <p class="eyebrow"><span aria-hidden="true"></span> תרגול אינסופי</p>
+    <h1 id="topic-title">באיזה נושא תרצו לתרגל?</h1>
+    <ul class="mode-list">
+      <li><a href="?exam=mixed&amp;topic=add" data-topic="add" class="test-card"><strong>חיבור וחיסור</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
+      <li><a href="?exam=mixed&amp;topic=multiply" data-topic="multiply" class="test-card"><strong>כפל וחילוק</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
+      <li><a href="?exam=mixed&amp;topic=line" data-topic="line" class="test-card"><strong>ציר המספרים</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
+      <li><a href="?exam=mixed&amp;topic=angles" data-topic="angles" class="test-card"><strong>זוויות</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
+    </ul>
   </main>
   <main id="exercise" aria-label="פתרון שאלות" hidden>
     <div id="screen"></div>

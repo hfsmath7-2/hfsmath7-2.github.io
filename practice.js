@@ -1,29 +1,38 @@
 'use strict';
 const banks = {...signedBanks,...geometryBanks};
 const screen = document.getElementById('screen');
-const selectedExam = new URLSearchParams(location.search).get('exam');
-const topics = Object.keys(banks);
-const storageKey = 'hfsmath7-2.practice.v1.' + selectedExam;
+const params = new URLSearchParams(location.search);
+const selectedExam = params.get('exam');
+const selectedTopic = selectedExam==='mixed' ? params.get('topic') : null;
+const singleTopics = ['add','multiply','line','angles'];
+const pools = practiceEndlessPools(banks);
+const topics = singleTopics.includes(selectedTopic) ? [selectedTopic] : Object.keys(pools);
+const legacyPools = Object.fromEntries(Object.entries(banks).map(([key,bank])=>[key,bank[1]]));
+const storageKey = 'hfsmath7-2.practice.v1.' + selectedExam +
+  (singleTopics.includes(selectedTopic) ? '.'+selectedTopic : '');
 let round = [], current = 0, score = 0, checked = false, mixed = null, examIndex = 0;
 let session, nextDeck;
 
-function examURL(exam) {
+function examURL(exam,topic) {
   const url = new URL(location.href);
   url.search = ''; url.hash = '';
   if (exam) url.searchParams.set('exam', exam);
+  if (exam==='mixed' && topic) url.searchParams.set('topic',topic);
   return url.href;
 }
-function emptyDeck() {
-  const seed = (Math.random() * 4294967296) >>> 0;
-  return {seed, topics:[], queues:{}, seen:{}};
+function emptyDeck(seed=(Math.random()*4294967296)>>>0) {
+  return {version:2, seed, topics:[], queues:{}, seen:{}};
 }
 function validDeck(d) {
-  if (!d || !Number.isInteger(d.seed) || d.seed !== (d.seed >>> 0) || !Array.isArray(d.topics)
-    || d.topics.length > topics.length || !d.topics.every(k=>topics.includes(k)) || !d.queues || !d.seen) return false;
-  return topics.every(k=>{
+  if (!d || (d.version!==2 && !(d.version===undefined && selectedTopic==='all'))) return false;
+  const deckPools=d.version===2 ? pools : legacyPools;
+  const eligible=d.version===2 ? topics : Object.keys(legacyPools);
+  if (!Number.isInteger(d.seed) || d.seed !== (d.seed >>> 0) || !Array.isArray(d.topics)
+    || d.topics.length > eligible.length || !d.topics.every(k=>eligible.includes(k)) || !d.queues || !d.seen) return false;
+  return eligible.every(k=>{
     const queue=d.queues[k] || [], seen=d.seen[k] || [];
-    return Array.isArray(queue) && queue.length<=banks[k][1].length
-      && queue.every(i=>Number.isInteger(i) && i>=0 && i<banks[k][1].length)
+    return Array.isArray(queue) && queue.length<=deckPools[k].length
+      && queue.every(i=>Number.isInteger(i) && i>=0 && i<deckPools[k].length)
       && Array.isArray(seen) && seen.length<=40 && seen.every(i=>Number.isInteger(i));
   });
 }
@@ -63,8 +72,10 @@ function drawMixed() {
   const previous=questionRandom;
   questionRandom=()=>{d.seed=(Math.imul(1664525,d.seed)+1013904223)>>>0;return d.seed/4294967296;};
   try {
-    if (!d.topics.length) d.topics=shuffle(topics);
-    const topic=d.topics.pop(), templates=banks[topic][1];
+    // A saved round from before the chooser must reproduce its on-screen question and feedback.
+    const legacy=d.version===undefined;
+    if (!d.topics.length) d.topics=shuffle(legacy ? Object.keys(legacyPools) : topics);
+    const topic=d.topics.pop(), templates=(legacy ? legacyPools : pools)[topic];
     if (!d.queues[topic]?.length) d.queues[topic]=shuffle(templates.map((_,i)=>i));
     const make=templates[d.queues[topic].pop()], seen=d.seen[topic]||[];
     let q, fingerprint;
@@ -76,7 +87,7 @@ function drawMixed() {
       if (!seen.includes(fingerprint)) break;
     }
     d.seen[topic]=[...seen,fingerprint].slice(-40);
-    nextDeck=d;
+    nextDeck=legacy ? emptyDeck(d.seed) : d;
     round=[{...q,topic}];
     current=0;
     mixed.asked=session.index+1;
@@ -117,9 +128,10 @@ function showQuestion() {
   checked=false;
   const q=round[current];
   const bars=round.map((_,i)=>'<i class="'+(i<current?'past':i===current?'here':'')+'"></i>').join('');
-  const trail=(mixed?'תרגול אינסופי':'מבחן תרגול '+(examIndex+1))+' · '+topicNames[q.topic];
+  const trail=mixed ? ('תרגול אינסופי'+(selectedTopic==='all'?' בכל הנושאים':'')+' · '+practiceTopicLabels[q.topic])
+    : 'מבחן תרגול '+(examIndex+1)+' · '+topicNames[q.topic];
   const progress=mixed?'שאלה '+mixed.asked:'שאלה '+(current+1)+' מתוך '+round.length;
-  screen.innerHTML='<div class="trail"><span>'+trail+'</span><a class="link" id="home">חזרה למסך הפתיחה</a><button class="link restart" id="restart" type="button">התחלה מחדש</button></div><article class="sheet">'+
+  screen.innerHTML='<div class="trail"><span>'+trail+'</span><a class="link" id="home">'+(mixed?'בחירת תרגול':'חזרה למסך הפתיחה')+'</a><button class="link restart" id="restart" type="button">התחלה מחדש</button></div><article class="sheet">'+
     '<div class="progress"><span>'+progress+'</span>'+(mixed?'':'<span aria-hidden="true" class="bars">'+bars+'</span>')+'</div>'+
     '<h2 id="prompt">'+q.title+'</h2>'+(q.expression?'<div class="expression">'+q.expression+'</div>':'')+(q.diagram||'')+
     '<form id="answer-form" novalidate><fieldset aria-labelledby="prompt">'+(q.plot?'<p class="hint" id="plot-hint">סמנו נקודה בלחיצה על מפגש קווי הרשת. במקלדת אפשר להזיז את הסימון בעזרת החצים.</p>':'')+
@@ -136,7 +148,7 @@ function showQuestion() {
     form.addEventListener('change',reflectChoice);
     reflectChoice();
   }
-  document.getElementById('home').href=examURL();
+  document.getElementById('home').href=mixed ? examURL('mixed') : examURL();
   document.getElementById('restart').onclick=()=>{
     if ((session.index===0 && !session.answer) || window.confirm('להתחיל מחדש ולמחוק את ההתקדמות בתרגול הזה בדפדפן?')) startExercise(true);
   };
@@ -264,7 +276,13 @@ function showFeedback(q,answer,good) {
   result.querySelector('.verdict').focus();
 }
 
-if (/^(?:[1-6]|mixed)$/.test(selectedExam || '')) {
+if (selectedExam==='mixed' && selectedTopic!=='all' && !singleTopics.includes(selectedTopic)) {
+  const id=selectedTopic==='choose'?'endless-topics':'endless-picker';
+  document.getElementById('picker').hidden=true;
+  const menu=document.getElementById(id);
+  menu.hidden=false;
+  document.title=menu.querySelector('h1').textContent+' | הכנה למבחן 2';
+} else if (/^(?:[1-6]|mixed)$/.test(selectedExam || '')) {
   startExercise();
 } else {
   document.getElementById('exercise').hidden=true;
