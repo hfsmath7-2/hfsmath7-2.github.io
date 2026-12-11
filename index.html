@@ -8,7 +8,7 @@
   <title>הכנה למבחן 2 במתמטיקה | כיתה ז׳</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="practice.css">
-  <link rel="stylesheet" href="site.css?v=topics-1">
+  <link rel="stylesheet" href="site.css?v=folders-1">
   <script src="drawings.js" defer></script>
   <script src="numbers.js" defer></script>
   <script src="geometry.js" defer></script>
@@ -78,26 +78,42 @@
     <p class="public-note">התרגול פתוח לכולם ואינו דורש הרשמה.</p>
   </main>
   <main id="endless-picker" class="catalogue endless-menu" aria-labelledby="endless-title" hidden>
-    <a class="menu-back" href="./index.html">חזרה למסך הפתיחה</a>
-    <p class="eyebrow"><span aria-hidden="true"></span> הכנה למבחן 2</p>
-    <h1 id="endless-title">תרגול אינסופי</h1>
-    <p class="intro-copy">איך תרצו לתרגל?</p>
-    <ul class="mode-list">
-      <li><a href="?exam=mixed&amp;topic=choose" data-topic="choose" class="test-card">
-        <span class="test-copy"><strong>לפי נושא</strong><small>בוחרים נושא ומתרגלים רק אותו.</small></span><span class="card-arrow" aria-hidden="true">←</span></a></li>
-      <li><a href="?exam=mixed&amp;topic=all" data-topic="all" class="test-card">
-        <span class="test-copy"><strong>כל הנושאים</strong><small>פותרים שאלות מנושאים שונים, בזו אחר זו.</small></span><span class="card-arrow" aria-hidden="true">←</span></a></li>
+    <nav class="directory-path" aria-label="נתיב ניווט">
+      <ol>
+        <li><a href="./index.html">הכנה למבחן 2</a></li>
+        <li><h1 id="endless-title" aria-current="page">תרגול אינסופי</h1></li>
+      </ol>
+    </nav>
+    <ul class="directory-grid" aria-labelledby="endless-title">
+      <li><a class="directory-tile" href="?exam=mixed&amp;topic=choose" data-topic="choose">
+        <svg class="directory-icon" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><g stroke="#557993" stroke-width="1.65" stroke-linejoin="round"><path fill="#d9e8f3" d="M3.5 31V10.1A3.4 3.4 0 0 1 7 6.7h10.2l4.2 4.4h19.5a3.7 3.7 0 0 1 3.6 3.7V31z"/><rect fill="#b5d2e7" x="3" y="14" width="42" height="24.5" rx="3.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(13.8 15.8) scale(.85)"><path d="M7 6h13M7 12h13M7 18h13M3 6h.1M3 12h.1M3 18h.1"/></g></svg>
+        <span>לפי נושא</span></a></li>
+      <li><a class="directory-tile" href="?exam=mixed&amp;topic=all" data-topic="all">
+        <svg class="directory-icon" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><g stroke="#557993" stroke-width="1.65" stroke-linejoin="round"><path fill="#d9e8f3" d="M3.5 31V10.1A3.4 3.4 0 0 1 7 6.7h10.2l4.2 4.4h19.5a3.7 3.7 0 0 1 3.6 3.7V31z"/><rect fill="#b5d2e7" x="3" y="14" width="42" height="24.5" rx="3.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(13.8 15.8) scale(.85)"><path d="M12 12c-2.4-3.2-3.7-5-6.1-5C.7 7 .7 17 5.9 17c2.4 0 4.1-2.3 6.1-5s3.7-5 6.1-5c5.2 0 5.2 10 0 10-2.4 0-4-2.2-6.1-5z"/></g></svg>
+        <span>כל הנושאים</span></a></li>
     </ul>
   </main>
   <main id="endless-topics" class="catalogue endless-menu" aria-labelledby="topic-title" hidden>
-    <a class="menu-back" href="?exam=mixed">חזרה לבחירת תרגול</a>
-    <p class="eyebrow"><span aria-hidden="true"></span> תרגול אינסופי</p>
-    <h1 id="topic-title">באיזה נושא תרצו לתרגל?</h1>
-    <ul class="mode-list">
-      <li><a href="?exam=mixed&amp;topic=add" data-topic="add" class="test-card"><strong>חיבור וחיסור</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
-      <li><a href="?exam=mixed&amp;topic=multiply" data-topic="multiply" class="test-card"><strong>כפל וחילוק</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
-      <li><a href="?exam=mixed&amp;topic=line" data-topic="line" class="test-card"><strong>ציר המספרים</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
-      <li><a href="?exam=mixed&amp;topic=angles" data-topic="angles" class="test-card"><strong>זוויות</strong><span class="card-arrow" aria-hidden="true">←</span></a></li>
+    <nav class="directory-path" aria-label="נתיב ניווט">
+      <ol>
+        <li><a href="./index.html">הכנה למבחן 2</a></li>
+        <li><a href="?exam=mixed">תרגול אינסופי</a></li>
+        <li><h1 id="topic-title" aria-current="page">לפי נושא</h1></li>
+      </ol>
+    </nav>
+    <ul class="directory-grid" aria-labelledby="topic-title">
+      <li><a class="directory-tile" href="?exam=mixed&amp;topic=add" data-topic="add">
+        <svg class="directory-icon" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><g stroke="#557993" stroke-width="1.65" stroke-linejoin="round"><path fill="#d9e8f3" d="M3.5 31V10.1A3.4 3.4 0 0 1 7 6.7h10.2l4.2 4.4h19.5a3.7 3.7 0 0 1 3.6 3.7V31z"/><rect fill="#b5d2e7" x="3" y="14" width="42" height="24.5" rx="3.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(13.8 15.8) scale(.85)"><path d="M4 8h10M9 3v10m3 4h9"/></g></svg>
+        <span>חיבור וחיסור</span></a></li>
+      <li><a class="directory-tile" href="?exam=mixed&amp;topic=multiply" data-topic="multiply">
+        <svg class="directory-icon" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><g stroke="#557993" stroke-width="1.65" stroke-linejoin="round"><path fill="#d9e8f3" d="M3.5 31V10.1A3.4 3.4 0 0 1 7 6.7h10.2l4.2 4.4h19.5a3.7 3.7 0 0 1 3.6 3.7V31z"/><rect fill="#b5d2e7" x="3" y="14" width="42" height="24.5" rx="3.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(13.8 15.8) scale(.85)"><path d="m4 5 7 7m0-7-7 7m9 4h8m-4-4h.1m-.1 8h.1"/></g></svg>
+        <span>כפל וחילוק</span></a></li>
+      <li><a class="directory-tile" href="?exam=mixed&amp;topic=line" data-topic="line">
+        <svg class="directory-icon" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><g stroke="#557993" stroke-width="1.65" stroke-linejoin="round"><path fill="#d9e8f3" d="M3.5 31V10.1A3.4 3.4 0 0 1 7 6.7h10.2l4.2 4.4h19.5a3.7 3.7 0 0 1 3.6 3.7V31z"/><rect fill="#b5d2e7" x="3" y="14" width="42" height="24.5" rx="3.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(13.8 15.8) scale(.85)"><path d="M2 12h20m-3-3 3 3-3 3M5 9v6m5-6v6m5-6v6"/></g></svg>
+        <span>ציר המספרים</span></a></li>
+      <li><a class="directory-tile" href="?exam=mixed&amp;topic=angles" data-topic="angles">
+        <svg class="directory-icon" width="48" height="44" viewBox="0 0 48 44" aria-hidden="true" focusable="false"><g stroke="#557993" stroke-width="1.65" stroke-linejoin="round"><path fill="#d9e8f3" d="M3.5 31V10.1A3.4 3.4 0 0 1 7 6.7h10.2l4.2 4.4h19.5a3.7 3.7 0 0 1 3.6 3.7V31z"/><rect fill="#b5d2e7" x="3" y="14" width="42" height="24.5" rx="3.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(13.8 15.8) scale(.85)"><path d="M21 19H3L18 4M8 14a7 7 0 0 1 2 5"/></g></svg>
+        <span>זוויות</span></a></li>
     </ul>
   </main>
   <main id="exercise" aria-label="פתרון שאלות" hidden>
