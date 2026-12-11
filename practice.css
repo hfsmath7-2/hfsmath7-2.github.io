@@ -1,0 +1,72 @@
+/* Styles for the exercise area. All diagrams and controls are local assets. */
+[hidden] { display: none !important; }
+#exercise {
+  --paper: #fff;
+  --ink: #183749;
+  --accent: #196753;
+  --line: #c9d7d5;
+  box-sizing: border-box;
+  width: min(100% - 32px, 880px);
+  margin: 22px auto 64px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+#exercise *, #exercise *::before, #exercise *::after { box-sizing: border-box; }
+#exercise .sheet { padding: clamp(16px, 4vw, 36px); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+#exercise h2 { font-size: clamp(21px, 3.5vw, 28px); line-height: 1.48; margin: 0 0 14px; }
+#exercise h3 { font-size: 19px; margin: 0 0 8px; }
+#exercise button, #exercise input { font: inherit; }
+#exercise button { cursor:pointer; }
+#exercise .trail, #exercise .progress, #exercise .bars, #exercise .angle-key, #exercise .fields, #exercise .opts, #exercise .actions {
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;
+}
+#exercise .trail { font-size:.95rem; margin-bottom:12px; }
+#exercise .link { background:transparent;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;color:var(--accent); }
+#exercise .restart { margin-inline-start:auto; }
+#exercise .progress { margin-bottom:16px; font-size:15px; }
+#exercise .bars { gap:4px; }
+#exercise .bars i { width:clamp(8px,2.3vw,17px); height:7px; background:#dae4e1; border-radius:5px; }
+#exercise .bars .past { background:#79a99f; }
+#exercise .bars .here { background:var(--accent); }
+#exercise .expression { font-size:clamp(23px,5vw,32px); margin:10px 0 16px; }
+#exercise .math { direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math",Georgia,serif;font-weight:600; }
+#exercise .figure { width:min(100%,420px);margin:12px auto 14px; }
+#exercise .figure svg { width:100%;height:auto;display:block;direction:ltr;overflow:visible; }
+#exercise .angle-pair { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 20px; }
+#exercise .angle-pair>div { min-width:0; }
+#exercise .angle-key { justify-content:center;gap:6px 22px;margin:-4px auto 14px; }
+#exercise svg text { fill:#172841;font-family:Arial,sans-serif; }
+#exercise svg[data-board] { touch-action:manipulation;cursor:crosshair; }
+#exercise fieldset { border:0;min-width:0;margin:0;padding:0; }
+#exercise .fields { margin:15px 0;align-items:end; }
+#exercise .fields[dir=ltr] { justify-content:flex-end; }
+#exercise .fields label { font-size:15px;line-height:1.5; }
+#exercise .fields input {
+  direction:ltr;width:6.4em;max-width:100%;display:block;min-height:44px;padding:7px 10px;border:1px solid #91a8a1;
+  border-radius:7px;color:var(--ink);background:white;
+}
+#exercise .opts { margin:12px 0;align-items:stretch; }
+#exercise .opt {
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 13px;border:1px solid #a7b9b3;
+  border-radius:7px;background:white;cursor:pointer;font-size:16px;
+}
+#exercise .opt:has(:checked) { background:#e1f1ea; border-color:#387862; }
+#exercise .opt input { width:18px;height:18px;margin:0;accent-color:var(--accent); }
+#exercise :is(input,button,a,svg):focus-visible, #exercise .opt:has(input:focus-visible) { outline:3px solid #356ea1;outline-offset:3px; }
+#exercise .act {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;
+  background:var(--accent);color:white;border:1px solid var(--accent);border-radius:7px;text-decoration:none;font-weight:700;
+}
+#exercise .act:hover { filter:brightness(.94); }
+#exercise .act.secondary { background:#eff7f3;color:#185140;border-color:#a3bdb3; }
+#exercise .error { color:#8b301e;margin:8px 0; }
+#exercise .feedback { padding:16px 0 4px;margin-top:20px;border-top:1px solid var(--line); }
+#exercise .verdict { margin:0 0 12px;font-size:21px;color:#13613b; }
+#exercise .verdict.incorrect { color:#963420; }
+#exercise .steps { padding-inline-start:25px;margin:0 0 12px; }
+#exercise .steps li { padding:2px 0; }
+#exercise .answer { font-weight:700; }
+#exercise .summary { border-top:1px solid var(--line);padding-top:15px;margin-top:16px; }
+#exercise .hint { color:#40585e;font-size:15px; }
+#sync-note:empty { display:none; }
+@media (max-width:540px) { #exercise { width:calc(100% - 22px);margin-top:12px; } }

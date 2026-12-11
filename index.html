@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="שישה מבחני תרגול ותרגול אינסופי לקראת מבחן 2 במתמטיקה לכיתה ז׳. מתרגלים מספרים מכוונים, מערכת צירים וזוויות ומקבלים משוב בלי להירשם.">
+  <title>הכנה למבחן 2 במתמטיקה | כיתה ז׳</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="drawings.js" defer></script>
+  <script src="numbers.js" defer></script>
+  <script src="geometry.js" defer></script>
+  <script src="exams.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <header class="site-mast">
+    <div class="mast-interior">
+      <a class="home-brand" href="./index.html" aria-label="מתמטיקה לכיתה ז׳, עמוד הפתיחה">
+        <img src="favicon.svg" width="36" height="36" alt="">
+        <span>מתמטיקה לכיתה ז׳</span>
+      </a>
+      <span class="mast-caption">מבחן 2</span>
+    </div>
+  </header>
+
+  <main id="picker" class="catalogue" aria-labelledby="page-title">
+    <div class="intro-row">
+      <section class="catalogue-intro">
+        <p class="eyebrow"><span aria-hidden="true"></span> הכנה למבחן</p>
+        <h1 id="page-title">מתכוננים למבחן 2</h1>
+        <p class="intro-copy">מתרגלים מספרים מכוונים, מערכת צירים וזוויות. אחרי כל תשובה אפשר לראות את דרך הפתרון.</p>
+      </section>
+      <a class="infinite-card" href="?exam=mixed" data-exam="mixed" aria-label="תרגול אינסופי, התחלת תרגול">
+        <span class="infinite-content">
+          <span class="infinite-heading">תרגול אינסופי</span>
+          <span class="infinite-detail">בכל פעם שאלה חדשה, בקצב שלכם.</span>
+          <span class="infinite-action">התחלת תרגול <span aria-hidden="true">←</span></span>
+        </span>
+        <svg class="infinite-art" viewBox="0 0 140 135" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" opacity=".3" stroke-width="1">
+            <path d="M12 19H132M12 43H132M12 67H132M12 91H132M12 115H132M24 8V126M48 8V126M72 8V126M96 8V126M120 8V126"/>
+          </g>
+          <path d="M20 67C20 43 46 34 71 67S122 91 122 67s-25-33-51 0S20 91 20 67Z" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="71" cy="67" r="4.3" fill="#ffd79b"/>
+        </svg>
+      </a>
+    </div>
+    <section class="tests-section" aria-labelledby="tests-title">
+      <div class="tests-heading">
+        <h2 id="tests-title">מבחני תרגול</h2>
+        <p>10 שאלות בכל מבחן</p>
+      </div>
+      <ul class="tests-grid">
+        <li><a class="test-card" href="?exam=1" data-exam="1">
+          <span class="paper-number" aria-hidden="true">01</span><span class="test-copy"><strong>מבחן תרגול 1</strong><small>ביטויים, קודקודי מלבן וזוויות</small></span><span class="card-arrow" aria-hidden="true">←</span>
+        </a></li>
+        <li><a class="test-card" href="?exam=2" data-exam="2">
+          <span class="paper-number" aria-hidden="true">02</span><span class="test-copy"><strong>מבחן תרגול 2</strong><small>חילוק, אורכי קטעים וחוצי זווית</small></span><span class="card-arrow" aria-hidden="true">←</span>
+        </a></li>
+        <li><a class="test-card" href="?exam=3" data-exam="3">
+          <span class="paper-number" aria-hidden="true">03</span><span class="test-copy"><strong>מבחן תרגול 3</strong><small>גורם חסר, רביעים וזוויות צמודות</small></span><span class="card-arrow" aria-hidden="true">←</span>
+        </a></li>
+        <li><a class="test-card" href="?exam=4" data-exam="4">
+          <span class="paper-number" aria-hidden="true">04</span><span class="test-copy"><strong>מבחן תרגול 4</strong><small>השוואת מספרים, קטעים ואנכים</small></span><span class="card-arrow" aria-hidden="true">←</span>
+        </a></li>
+        <li><a class="test-card" href="?exam=5" data-exam="5">
+          <span class="paper-number" aria-hidden="true">05</span><span class="test-copy"><strong>מבחן תרגול 5</strong><small>ציר המספרים, מלבנים וחוצי זווית</small></span><span class="card-arrow" aria-hidden="true">←</span>
+        </a></li>
+        <li><a class="test-card" href="?exam=6" data-exam="6">
+          <span class="paper-number" aria-hidden="true">06</span><span class="test-copy"><strong>מבחן תרגול 6</strong><small>שינוי בניקוד, מסלול רובוט וזוויות</small></span><span class="card-arrow" aria-hidden="true">←</span>
+        </a></li>
+      </ul>
+    </section>
+    <p class="public-note">התרגול פתוח לכולם ואינו דורש הרשמה.</p>
+  </main>
+  <main id="exercise" aria-label="פתרון שאלות" hidden>
+    <div id="screen"></div>
+    <p id="sync-note" role="status" aria-live="polite"></p>
+  </main>
+  <noscript><p class="script-note">כדי לפתור את התרגילים ולראות משוב יש להפעיל JavaScript בדפדפן.</p></noscript>
+</body>
+</html>
