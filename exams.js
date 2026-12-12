@@ -8,25 +8,25 @@ const topicNames = {
 // Each paper has its own sequence of skills and fixed question data.
 const examForms = [
   [
-    ['add',()=>mixedCalculation(3)], ['multiply',product], ['coords',readPoint], ['angles',halfThenSupplement],
-    ['add',purchaseOnCredit], ['multiply',()=>factor(true)], ['coords',cornerFromLength],
-    ['angles',()=>verticalSum(true)], ['add',sumSignOnLine], ['coords',withinRect]
+    ['add',()=>mixedCalculation(3)], ['multiply',smallProduct], ['coords',readPoint], ['angles',rayPairRelation],
+    ['add',purchaseOnCredit], ['multiply',smallQuotient], ['coords',cornerFromLength],
+    ['angles',halfThenSupplement], ['add',sumSignOnLine], ['coords',insideRect]
   ],[
-    ['multiply',quotient], ['add',subtractNegative], ['angles',compareAnglePairs], ['coords',plotPoint],
-    ['add',greatestExpression], ['multiply',dividend], ['angles',bisectOpposite],
-    ['coords',segmentLength], ['add',()=>extremeSum(true)], ['angles',rightBisector]
+    ['multiply',quotient], ['add',subtractNegative], ['angles',straightAngleType], ['coords',plotPoint],
+    ['coords',segmentLength], ['multiply',()=>productClaim(false)], ['angles',bisectOpposite],
+    ['coords',combineCoordinates], ['add',robotBounds], ['coords',fourthCorner]
   ],[
-    ['add',()=>mixedCalculation(4)], ['multiply',tensProduct], ['coords',whichQuadrant], ['angles',remainingOnLine],
-    ['coords',missingCoord], ['multiply',divisor], ['add',missingOperation],
-    ['angles',identifyAndFindAdjacent], ['multiply',missingTensFactor], ['coords',fourthCorner]
+    ['add',()=>mixedCalculation(4)], ['multiply',product], ['coords',whichQuadrant], ['angles',remainingOnLine],
+    ['coords',()=>readGridPoint([0,0],false)], ['multiply',divisor], ['add',()=>sumClaim(true)],
+    ['angles',identifyAndFindAdjacent], ['multiply',smallQuotient], ['coords',measureRect]
   ],[
     ['multiply',divideByNegativeOne], ['add',basicSum], ['angles',classifyAndCalculate], ['coords',axisPoint],
-    ['add',compareScores], ['multiply',()=>factor(false)], ['coords',segmentComparison],
-    ['angles',perpendicular], ['add',()=>extremeSum(false)], ['angles',oppositeRemainder]
+    ['add',compareScores], ['multiply',()=>factor(false)], ['coords',axisCrossing],
+    ['angles',findBisectedAngle], ['add',()=>sumClaim(false)], ['coords',segmentComparison]
   ],[
-    ['add',()=>mixedCalculation(4,true)], ['multiply',product], ['coords',plotPoint], ['angles',rightRemainderBisected],
-    ['multiply',quotient], ['add',differenceSignOnLine], ['coords',cornerFromLength],
-    ['angles',twiceBisected], ['multiply',unitQuotientDivisor], ['coords',measureRect]
+    ['add',()=>mixedCalculation(4,true)], ['multiply',smallProduct], ['coords',pointFromCards], ['angles',rightRemainderBisected],
+    ['multiply',()=>productClaim(true)], ['add',differenceSignOnLine], ['coords',missingCoord],
+    ['angles',()=>verticalSum(true)], ['coords',withinRect], ['coords',oppositeFromLength]
   ]
 ];
 function buildExam(index) {
@@ -44,18 +44,24 @@ function buildExam(index) {
   }
 }
 
-// BEGIN practice-test-2 fixed paper 6
-// Adapted to the existing student-facing interface and deterministic fixed papers.
 function makeSixthPaper() {
   const station = (name, x, y) => math(name + xy(x, y));
-  function walkingLine() {
+  function walkingLine(move) {
     let ink = line(8, 20, 356, 20) + '<path fill="#243d54" d="M359 20l-7 -4v8z"/>';
     for (let n=-8; n<=8; n++) {
       const x=182+20*n, tick=n%2 === 0 ? 4.5 : 2.5;
       ink+=line(x,20-tick,x,20+tick,'#243d54',1.5);
       if (n%2 === 0) ink+=label(x,44,fmt(n),14);
     }
-    return frame(368,54,'ציר המספרים. השנתות במרחק יחידה זו מזו והמספרים גדלים ימינה.',ink);
+    if (!move) return frame(368,54,'ציר המספרים. המרחק בין שנתות סמוכות הוא יחידה אחת.',ink);
+    const [a,b]=walkRefutes(move)?move:[-5,-1];
+    if (a < -8) return '';
+    const x=182+20*a, y=182+20*b;
+    ink+=dot(x,20,'#196753')+dot(y,20,'#196753')+
+      line(x,16,x,-6,'#196753')+line(x,-6,y,-6,'#196753',3)+
+      '<path d="M'+y+' -6l-9 -5v10z" fill="#196753"/>'+line(y,0,y,16,'#196753',1.5,'stroke-dasharray="3 2"')+
+      label(x,-14,fmt(a),16)+label(y,-14,fmt(b),16);
+    return frame(368,87,'ארבע יחידות ימינה מ־'+fmt(a)+' עד '+fmt(b),ink,'',[0,-34]);
   }
   function walkRefutes(answer) {
     if (answer.length!==2 || !answer.every(Number.isSafeInteger)) return false;
@@ -64,88 +70,106 @@ function makeSixthPaper() {
   }
   function walkFeedback(answer) {
     const [start,finish]=answer;
-    if (finish!==start+4) return [
-      'כדי לזוז ארבע יחידות ימינה, מוסיפים 4 למספר ההתחלה. אם מתחילים ב־'+math(fmt(start))+
-      ', מגיעים ל־'+math(fmt(start+4))+'.',
-      'לדוגמה, אפשר להתחיל ב־'+math('−5')+' ולסיים ב־'+math('−1')+'. המרחק מהאפס קטן מ־5 יחידות ליחידה אחת.'];
+    if (!walkRefutes(answer)) return [
+      finish!==start+4?'ארבע יחידות ימינה מ־'+math(fmt(start))+' מובילות ל־'+math(fmt(start+4))+'.':
+        'בדוגמה שלכם המרחק מאפס גדל, ולכן היא מתאימה לטענה של תמר.',
+      'דוגמה נגדית היא '+math('−5 + 4 = −1')+'. המרחק מאפס קטן מ־5 ל־1.'];
     const a=Math.abs(start), b=Math.abs(finish);
-    const steps=['זזתם ארבע יחידות ימינה, כי '+math(fmt(start)+' + 4 = '+fmt(finish))+'.',
-      'המרחק מהאפס בתחילת ההליכה הוא '+math(fmt(a))+', ובסופה הוא '+math(fmt(b))+'.'];
-    if (b===a) steps.push('המרחק נשאר שווה. גם כך הדוגמה מפריכה את הטענה שהוא תמיד גדל.');
-    else if (b<a) steps.push('המרחק קטן, ולכן זו דוגמה נגדית.');
-    else steps.push('במקרה הזה המרחק גדל, כפי שתמר טענה. דוגמה נגדית מתקבלת למשל בהליכה מ־'+
-      math('−5')+' ל־'+math('−1')+', שמקטינה את המרחק מהאפס.');
-    return steps;
+    return ['נעתם ארבע יחידות ימינה, כי '+calc(fmt(start)+' + 4',finish)+'.',
+      a===b?'בשני המקרים המרחק מאפס הוא '+math(a)+'.':'המרחק מאפס קטן מ־'+math(a)+' ל־'+math(b)+'.'];
+  }
+  function robotRouteOnGrid() {
+    const ink=line(14,102,255,102)+line(145,178,145,14)+label(264,106,'x')+label(144,11,'y')+
+      line(70,52,192,52,'#196753',3)+line(195,52,195,148,'#196753',3)+
+      '<path d="M195 52l-10 -6v12z M195 152l-6 -10h12z" fill="#196753"/>'+
+      dot(70,52)+dot(195,152)+label(60,38,'P(−3, 2)')+label(200,174,'B(2, −2)')+
+      label(113,44,'5',18)+label(209,86,'4',18);
+    return frame(278,187,'מהנקודה P מתקדמים חמש יחידות ימינה ואז ארבע יחידות למטה עד B.',ink);
+  }
+  function tileCount() {
+    let ink='';
+    for(let i=0;i<7;i++) for(let j=0;j<5;j++) {
+      const color=i===0 && j===4?'#f8bd64':i===0?'#a3c9ed':j===4?'#9cdcc8':'#f9fbfc';
+      ink+='<rect x="'+(40+i*30)+'" y="'+(28+j*30)+'" width="30" height="30" fill="'+color+'" stroke="#36516a"/>';
+    }
+    ink+=label(145,19,'7',18)+label(23,108,'5',18)+label(55,169,'1',16);
+    return frame(272,189,'שבעה אריחים בשורה וחמישה בעמודה. האריח המשותף מסומן בספרה אחת.',ink);
+  }
+  function midpoint() {
+    let ink=line(114,22,114,178,'#196753',3);
+    for(const [y,caption] of [[22,'Q(3, 2)'],[100,'M(3, −1)'],[178,'P(3, −4)']]) {
+      ink+=dot(114,y)+label(128,y+5,caption,17,'start');
+    }
+    for(const y of [61,139]) ink+=line(107,y,121,y,'#196753',2.5)+label(92,y+6,'3',18);
+    return frame(280,200,'הנקודה M מחלקת את הקטע האנכי לשני קטעים באורך שלוש יחידות כל אחד.',ink);
   }
   const corners = (l,b,r,t) => [['A',l,t],['B',r,t],['C',r,b],['D',l,b]];
   return [
     {
       topic:'add', title:'חשבו את ערך הביטוי.', expression:math('−7 − (−12) + 4'),
       fields:['תשובה'], values:[9],
-      steps:['מחסרים מספר שלילי, ולכן מוסיפים את המספר הנגדי לו.',
-        math('−7 + 12 = 5'),math('5 + 4 = 9')], end:math('9')
+      steps:['חיסור של '+math('−12')+' שקול לחיבור של '+math('12')+'.',
+        math('−7 + 12 = 5')], end:math('5 + 4 = 9')
     },
     {
       topic:'multiply', title:'חשבו את המכפלה ואת המנה.',
       fields:[math('−6 · 4'),math('−24 : (−6)')], values:[-24,4],
-      steps:['במכפלה הגורמים שונים בסימנם. מקבלים ' + math('−6 · 4 = −24') + '.',
-        'בחילוק, המחולק והמחלק שליליים ולכן המנה חיובית. ' + math('24 : 6 = 4') + '.'],
-      end:'המכפלה היא ' + math('−24') + ' והמנה היא ' + math('4') + '.'
+      steps:['הסימנים שונים, לכן המכפלה שלילית. '+math('−6 · 4 = −24')+'.',
+        'שני המספרים שליליים, לכן המנה חיובית. '+math('−24 : (−6) = 4')+'.']
     },
     {
       topic:'coords',title:'סמנו ברשת את הנקודה ' + station('A',-3,0) + '.',
       diagram:coordGrid({interactive:true}),plot:true,fields:['x','y'],values:[-3,0],
-      steps:['מתחילים בראשית ונעים שלוש יחידות שמאלה.','שיעור ה־' + math('y') +
-        ' הוא אפס, ולכן נשארים על הציר האופקי.'],end:station('A',-3,0)
+      steps:['מהראשית נעים 3 יחידות שמאלה, כי '+math('x = −3')+'.',
+        'נשארים על הציר האופקי, כי '+math('y = 0')+'.']
     },
     {
       topic:'add',title:'בחידון בן שני סבבים הרוויחה שירי 8 נקודות בסבב הראשון. בסוף החידון היו לה 3 נקודות פחות משהיו לה בתחילתו. מה היה השינוי בניקוד שלה בסבב השני? כתבו מספר מכוון.',
       fields:['השינוי בניקוד בסבב השני'],values:[-11],
-      steps:['בסבב הראשון נוספו לשירי 8 נקודות. כדי לחזור לניקוד ההתחלתי עליה להפסיד 8 נקודות.',
-        'כדי לסיים עם 3 נקודות פחות מהניקוד ההתחלתי עליה להפסיד עוד 3 נקודות. בסך הכול הפסידה ' + math('8 + 3 = 11') + ' נקודות בסבב השני.',
-        'בודקים את השינוי בשני הסבבים יחד בעזרת החישוב ' + math('8 + (−11) = −3') + '.'],
-      end:'השינוי בניקוד בסבב השני היה ' + math('−11') + ' נקודות.'
+      steps:['הפסד של 8 נקודות מחזיר את שירי לניקוד ההתחלתי.',
+        'היא סיימה 3 נקודות מתחתיו, לכן הפסידה עוד 3 נקודות.'],
+      end:'השינוי בסבב השני הוא '+math('−8 − 3 = −11')+' נקודות.'
     },
     {
       topic:'coords',title:'רובוט יוצא מהנקודה ' + math('P') + ' ונע תחילה ימינה ואחר כך למטה עד לנקודה ' + math('B') + '. אורך כל צעד הוא יחידה אחת. כמה צעדים הוא עושה בכל כיוון?',
       diagram:coordGrid({plain:true,points:[['P',-3,2],['B',2,-2]],description:'מערכת צירים ובה נקודת המוצא ונקודת היעד של הרובוט'}),
       fields:['צעדים ימינה','צעדים למטה'],values:[5,4],
-      steps:['שיעור ה־' + math('x') + ' גדל מ־' + math('−3') + ' ל־' + math('2') + '. ההפרש הוא ' + math('2 − (−3) = 5') + ', ולכן הרובוט נע 5 צעדים ימינה.',
-        'שיעור ה־' + math('y') + ' ירד מ־' + math('2') + ' ל־' + math('−2') + '. השינוי הוא ' + math('−2 − 2 = −4') + ', כלומר הרובוט נע 4 צעדים למטה.'],
-      end:'הרובוט הולך 5 צעדים ימינה ו־4 צעדים למטה.'
+      solutionDiagram:robotRouteOnGrid(),
+      steps:['מספר הצעדים ימינה הוא ההפרש בין שיעורי ה־'+math('x')+'. '+math('2 − (−3) = 5')+'.',
+        'כדי לרדת מ־'+math('y = 2')+' ל־'+math('y = −2')+' צריך לרדת 4 צעדים.']
     },
     {
       topic:'add',title:'תמר טוענת שתזוזה של 4 יחידות ימינה על ציר המספרים תמיד מגדילה את המרחק מהאפס. הראו בעזרת דוגמה אחת שתמר טועה. באיזה מספר שלם התחלתם ובאיזה מספר סיימתם?',
       diagram:walkingLine(), fields:['מספר ההתחלה','מספר הסיום'],
-      accept:walkRefutes, steps:walkFeedback,
-      end:answer=>walkRefutes(answer) ? 'הדוגמה שלכם מפריכה את הטענה.' : 'די בדוגמה אחת שבה המרחק מהאפס קטן או נשאר שווה.'
+      accept:walkRefutes, steps:walkFeedback, solutionDiagram:walkingLine,
+      end:'מספיקה דוגמה אחת שבה המרחק מאפס לא גדל.'
     },
     {
       topic:'angles',title:'הזווית ' + math('∡KON') + ' היא בת ' + math('113°') + '. הקרניים ' + math('OL') + ' ו־' + math('OM') + ' מחלקות אותה לשלוש זוויות. מה גודל הזווית האמצעית ' + math('∡LOM') + '?',
       diagram:angles([['K',0],['L',33],['M',71],['N',113]],[[0,33,'33°',65],[33,71,'?',40],[71,113,'42°',67]],
         {vertex:'O',arcNames:['KOL','LOM','MON'],description:'ארבע קרניים יוצאות מהקודקוד O. סדר הקרניים בתוך הזווית KON הוא OK, OL, OM, ON.'}),
       fields:['גודל הזווית ' + math('∡LOM') + ' במעלות'],values:[38],
-      steps:['שתי הזוויות שמשני צדי ' + math('∡LOM') + ' הן בנות ' + math('33°') + ' ו־' + math('42°') + '. סכומן הוא ' + math('33° + 42° = 75°') + '.',
-        'שלוש הזוויות יחד מרכיבות את ' + math('∡KON') + '. לזווית האמצעית נשארו ' + math('113° − 75° = 38°') + '.'],
-      end:math('∡LOM = 38°')
+      steps:['מחברים את שתי הזוויות שבצדדים. '+math('33° + 42° = 75°')+'.',
+        'מחסרים את הסכום מגודל הזווית כולה.'],
+      end:math('∡LOM = 113° − 75° = 38°')
     },
     {
       topic:'coords',title:'מרצפים את המלבן שבסרטוט באריחים ריבועיים. אורך הצלע של כל אריח הוא יחידה אחת. צובעים את כל האריחים בשורה התחתונה ואת כל האריחים בעמודה השמאלית. כמה אריחים שונים נצבעו?',
       diagram:coordGrid({rectangle:[-4,-2,3,3],points:corners(-4,-2,3,3)}),
       fields:['מספר האריחים שנצבעו'],values:[11],
-      steps:['השורה התחתונה נמשכת מ־' + math('x = −4') + ' עד ' + math('x = 3') + ', ולכן יש בה ' + math('3 − (−4) = 7') + ' אריחים.',
-        'העמודה השמאלית נמשכת מ־' + math('y = −2') + ' עד ' + math('y = 3') + ', ולכן יש בה ' + math('3 − (−2) = 5') + ' אריחים.',
-        'האריח בפינה השמאלית התחתונה שייך גם לשורה וגם לעמודה. בחיבור שני המספרים הוא נספר פעמיים, ולכן מחסירים אחד.'],
+      solutionDiagram:tileCount(),
+      steps:['בשורה יש '+math('3 − (−4) = 7')+' אריחים ובעמודה יש '+math('3 − (−2) = 5')+'.',
+        'האריח שבפינה שייך לשתיהן. מחסרים 1 כדי לספור אותו פעם אחת.'],
       end:'נצבעו ' + math('7 + 5 − 1 = 11') + ' אריחים שונים.'
     },
     {
       topic:'coords',title:'בסרטוט מסומנות שתי נקודות על הקטע האנכי ' + math('PQ') + '. הנקודה ' + math('P') + ' היא אחד מקצות הקטע, והנקודה ' + math('M') + ' היא אמצעו. מהו שיעור ה־' + math('y') + ' של הקצה השני ' + math('Q') + ', ומה אורך הקטע ' + math('PQ') + '?',
       diagram:coordGrid({points:[['P',3,-4],['M',3,-1]],description:'רשת צירים. מסומנות הנקודות P(3, −4) ו־M(3, −1).'}),
       fields:['שיעור ה־' + math('y') + ' של ' + math('Q'),'אורך הקטע ' + math('PQ') + ' ביחידות'],values:[2,6],
-      steps:['מהנקודה ' + math('P') + ' עולים שלוש משבצות עד ' + math('M') + '.',
-        'כדי להגיע מהאמצע לקצה השני עולים עוד שלוש משבצות. לכן שיעור ה־' + math('y') + ' של ' + math('Q') + ' הוא ' + math('−1 + 3 = 2') + '.',
-        'שני חצאי הקטע באותו אורך. אורכו של הקטע השלם הוא ' + math('3 + 3 = 6') + ' יחידות.'],
-      end:'שיעור ה־' + math('y') + ' של ' + math('Q') + ' הוא 2, ואורך ' + math('PQ') + ' הוא 6 יחידות.'
+      solutionDiagram:midpoint(),
+      steps:['מ־'+math('P')+' עד האמצע '+math('M')+' עולים 3 יחידות.',
+        'עולים עוד 3 יחידות עד '+math('Q')+', ולכן '+math('y = −1 + 3 = 2')+'.'],
+      end:'אורך הקטע כולו הוא '+math('3 + 3 = 6')+' יחידות.'
     },
     {
       topic:'angles',title:'נועה ניסתה לחצות את הזווית ' + math('∡AOC') + ' בעזרת הקרן ' + math('OB') + '. היא מדדה את שתי הזוויות שקיבלה ורשמה את התוצאות בסרטוט. לכיוון איזו שוק ובכמה מעלות עליה לסובב את ' + math('OB') + ' כדי שהקרן תחצה את הזווית?',
@@ -153,10 +177,11 @@ function makeSixthPaper() {
         {vertex:'O',arcNames:['AOB','BOC'],description:'הקרן OB נמצאת בתוך הזווית AOC, בין השוקיים OA ו־OC.'}),
       options:['לכיוון ' + math('OA'),'לכיוון ' + math('OC')],correct:1,
       fields:['בכמה מעלות יש לסובב את הקרן?'],values:[7],
-      steps:['הזווית כולה היא בת ' + math('31° + 45° = 76°') + '. חוצה זווית יחלק אותה לשתי זוויות בנות ' + math('38°') + '.',
-        'כדי להגדיל את ' + math('∡AOB') + ' מ־' + math('31°') + ' ל־' + math('38°') + ', מסובבים את ' + math('OB') + ' לכיוון ' + math('OC') + ' ב־' + math('7°') + '. כך גם ' + math('∡BOC') + ' קטנה מ־' + math('45°') + ' ל־' + math('38°') + '.'],
-      end:'יש לסובב את ' + math('OB') + ' לכיוון ' + math('OC') + ' ב־' + math('7°') + '.'
+      solutionDiagram:angles([['A',12],['B',50,true],['C',88]],[[12,50,'38°',65],[50,88,'38°',65]],
+        {description:'לאחר הסיבוב הקרן OB חוצה את הזווית AOC לשתי זוויות בנות 38 מעלות.'}),
+      steps:['כל מחצית צריכה להיות בת '+math('(31° + 45°) : 2 = 38°')+'.',
+        'כדי להגדיל את '+math('∡AOB')+' מסובבים את '+math('OB')+' לכיוון '+math('OC')+'.'],
+      end:'יש לסובב את הקרן ב־'+math('38° − 31° = 7°')+'.'
     }
   ];
 }
-// END practice-test-2 fixed paper 6
