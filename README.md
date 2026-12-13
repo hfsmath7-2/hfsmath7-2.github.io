@@ -10,6 +10,7 @@
 
 - [מבחני התרגול](https://hfsmath7-2.github.io/)
 - [סקירת השאלות למורים](https://hfsmath7-2.github.io/all-questions/)
+- [הורדת הסקירה כקובץ HTML לשימוש ללא חיבור לאינטרנט](all-questions/all-questions.zip)
 - [מבחן תרגול 7](https://hfsmath7-2.github.io/?exam=7)
 - [מבחן תרגול 6](https://hfsmath7-2.github.io/?exam=6)
 - [תרגול אינסופי](https://hfsmath7-2.github.io/?exam=mixed)
