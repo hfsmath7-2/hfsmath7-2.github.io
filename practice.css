@@ -129,3 +129,34 @@
   #exercise .figure { margin:8px auto; }
   #exercise .figure:has(svg[viewBox="0 0 320 320"]) { width:calc(100% + 18px); margin-inline:-9px; }
 }
+
+/* Multipart questions are confined to paper 7. */
+#exercise .paper-seven .subquestion {
+  margin:0 0 14px; padding:0 0 12px; border-bottom:1px solid var(--line);
+}
+#exercise .subquestion legend {
+  padding:0; width:100%; font-size:17px; line-height:1.5; font-weight:600;
+}
+#exercise .subquestion :is(.opts,.fields) { margin:6px 0 0; }
+#exercise .subquestion .fields { gap:10px; justify-content:flex-end; }
+#exercise .subquestion .field label { padding:0; font-size:14px; color:var(--course-muted,#4f6058); }
+#exercise .subquestion .field:has(.sign) label { padding-left:45px; }
+#exercise .subquestion .sign { display:inline-flex; }
+#exercise .subquestion .entry input { width:clamp(58px,17vw,92px); padding-inline:3px; }
+#exercise .subquestion .opt { flex:0 1 auto; }
+#exercise .subquestion .opt span { min-width:0; }
+#exercise .subquestion .opt:has(:checked) { border-color:var(--accent); }
+#exercise .axis-set { direction:ltr; justify-content:flex-end; gap:6px; }
+#exercise .axis-set .opt { justify-content:center; min-width:0; padding:5px; gap:4px; flex:0 1 70px; }
+#exercise .part-mark:not(:empty) { margin-top:6px; font-weight:600; }
+#exercise .part-good .part-mark { color:#13613b; }
+#exercise .part-wrong .part-mark { color:#983013; }
+#exercise .subquestion input:disabled { opacity:1; color:var(--ink); }
+#exercise .subquestion .opt:has(input:disabled) { cursor:default; }
+@media (max-width:380px) {
+  #exercise .axis-set .opt { gap:3px; padding-inline:2px; font-size:14px; }
+  #exercise .axis-set .opt input { height:15px; width:15px; }
+}
+
+#exercise .subquestion .axis-set { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); max-width:520px; }
+@media(max-width:540px){#exercise .subquestion .axis-set {grid-template-columns:repeat(3,minmax(0,1fr))}}

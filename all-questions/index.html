@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>כל שאלות התרגול | הכנה למבחן 2 במתמטיקה | כיתה ז׳</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="review.css">
+  <script src="../drawings.js?v=41d7dc7c48c8" defer></script>
+  <script src="../numbers.js?v=d26cdf65d002" defer></script>
+  <script src="../geometry.js?v=a9f90ced17c5" defer></script>
+  <script src="../exams.js?v=311a7f91e59a" defer></script>
+  <script src="../topics.js?v=e5fde8408bc6" defer></script>
+  <script src="../seventh.js?v=d2eb0da166a3" defer></script>
+  <script src="review.js" defer></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <div class="mast">
+      <a href="../" class="brand"><img src="../favicon.svg" width="32" height="32" alt="">מתמטיקה לכיתה ז׳</a>
+      <a href="../" class="back">חזרה לתרגול <span aria-hidden="true">←</span></a>
+    </div>
+    <p class="eyebrow">הכנה למבחן 2 <span aria-hidden="true">/</span> סקירה למורים</p>
+    <div class="title">
+      <h1>כל שאלות התרגול</h1>
+      <button type="button" id="print">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 12h1"/></svg>
+        הדפסה
+      </button>
+    </div>
+    <p class="intro" id="intro">שבעת מבחני התרגול ודוגמאות מכל סוגי השאלות בתרגול האינסופי.</p>
+  </header>
+  <aside aria-label="סינון השאלות">
+    <div class="wrap controls">
+      <div class="exams" role="group" aria-label="בחירת מבחן" id="exams"></div>
+      <div class="filters">
+        <select aria-label="סינון לפי נושא" id="topic"><option value="">כל הנושאים</option></select>
+        <label class="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" placeholder="חיפוש בשאלות" aria-label="חיפוש בשאלות" autocomplete="off">
+        </label>
+      </div>
+    </div>
+  </aside>
+  <main class="wrap">
+    <noscript>יש להפעיל JavaScript בדפדפן כדי לקרוא את השאלות.</noscript>
+    <div class="summary"><span id="total" role="status" aria-live="polite"></span><button id="reset" hidden>ניקוי סינון</button></div>
+    <div id="papers"></div>
+    <p id="empty" hidden>לא נמצאו שאלות מתאימות. נסו מילה אחרת או נקו את הסינון.</p>
+  </main>
+  <footer class="wrap"><a href="#top">חזרה לראש העמוד ↑</a><a href="../">למבחני התרגול ←</a></footer>
+</body>
+</html>

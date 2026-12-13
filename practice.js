@@ -39,7 +39,7 @@ function startExercise(again=false) {
   } else {
     mixed=null;
     examIndex=Number(selectedExam)-1;
-    round=buildExam(examIndex);
+    round=selectedExam==='7'?makeSeventhPaper():buildExam(examIndex);
     current=session.index;
   }
   saveLocal();
@@ -93,10 +93,10 @@ function showQuestion() {
   const progress=mixed?'שאלה '+mixed.asked:'שאלה '+(current+1)+' מתוך '+round.length;
   screen.innerHTML='<div class="trail"><span>'+trail+'</span><a class="link" id="home">'+(mixed?'בחירת תרגול':'חזרה למסך הפתיחה')+'</a><button class="link restart" id="restart" type="button">התחלה מחדש</button></div><article class="sheet">'+
     '<div class="progress"><span>'+progress+'</span>'+(mixed?'':'<span aria-hidden="true" class="bars">'+bars+'</span>')+'</div>'+
-    (!mixed && current===0?'<p class="hint paper-hint">כדאי לפתור במחברת, לכתוב את שלבי החישוב ואז לבדוק את התשובה כאן.</p>':'')+
+    (!mixed && current===0?'<p class="hint paper-hint">'+(q.parts?'הקדישו למבחן עד 70 דקות. כתבו במחברת את שלבי הפתרון והנימוקים. כל שאלה נבדקת בשלמותה, ותקבלו משוב על כל סעיף.':'כדאי לפתור במחברת, לכתוב את שלבי החישוב ואז לבדוק את התשובה כאן.')+'</p>':'')+
     '<h2 id="prompt">'+q.title+'</h2>'+(q.expression?'<div class="expression">'+q.expression+'</div>':'')+(q.diagram||'')+
     '<form id="answer-form" novalidate><fieldset aria-labelledby="prompt">'+(q.plot?'<p class="hint" id="plot-hint">לחצו על מפגש קווי הרשת. במקלדת אפשר לנוע בחצים ולחזור לראשית במקש <bdi>Home</bdi>.</p>':'')+
-    optionsMarkup(q)+fieldsMarkup(q)+'</fieldset><p class="error" role="status" id="validation"></p><button type="submit" class="act">בדיקה</button></form>'+
+    (q.parts?seventhMarkup(q):optionsMarkup(q)+fieldsMarkup(q))+'</fieldset><p class="error" role="status" id="validation"></p><button type="submit" class="act">בדיקה</button></form>'+
     '<div id="result"></div></article>';
   const form=document.getElementById('answer-form');
   form.addEventListener('click',event=>{
@@ -178,6 +178,7 @@ function setupPlot() {
   return ()=>point;
 }
 function readAnswer(q,form,point) {
+  if(q.parts) return readSeventhAnswer(q,form);
   if(q.plot) return point?{answer:point}:{error:'סמנו נקודה על הרשת לפני הבדיקה.',focus:screen.querySelector('[data-board]')};
   const choices=[...form.querySelectorAll('[name=choice]:checked')].map(el=>Number(el.value));
   if(q.options&&!choices.length) return {error:q.multiple?'בחרו לפחות נקודה אחת לפני הבדיקה.':'בחרו תשובה לפני הבדיקה.',focus:form.querySelector('[name=choice]')};
@@ -217,6 +218,13 @@ function checkAnswer(q,form,point) {
 function restoreFeedback(q,form) {
   const answer=session.answer;
   let offset=0;
+  if(q.parts) for(const [i,p] of q.parts.entries()) {
+    const items=form.querySelectorAll('#part'+i+' input');
+    if(p.choices) {
+      const value=answer[offset++];
+      items.forEach((el,j)=>{el.checked=p.many ? (value & (1<<j))!==0 : value===j;});
+    } else for(const input of items) input.value=String(answer[offset++]);
+  }
   if(q.options) {
     const picks=q.multiple?answer:answer.slice(0,1);
     for(const el of form.querySelectorAll('[name=choice]')) el.checked=picks.includes(Number(el.value));
@@ -235,6 +243,7 @@ function restoreFeedback(q,form) {
 function showFeedback(q,answer,good) {
   const result=document.getElementById('result');
   const hasNext=Boolean(mixed)||current+1<round.length;
+  if(q.parts) markSeventhParts(q,answer);
   result.innerHTML='<section class="feedback"><h3 tabindex="-1" class="verdict '+(good?'':'incorrect')+'">'+(good?'תשובה נכונה':'התשובה אינה נכונה')+'</h3>'+
     solutionMarkup(q,answer)+'</section>'+
     (hasNext?'<button class="act secondary" id="next">לשאלה הבאה</button>':'<section class="summary"><h3>עניתם נכון על '+score+' מתוך '+round.length+' שאלות</h3><div class="actions"><a class="act" id="choose-exam">בחירת מבחן נוסף</a><button class="act secondary" id="again">פתרון חוזר של מבחן זה</button></div></section>');
@@ -279,7 +288,7 @@ if (selectedExam==='mixed' && selectedTopic!=='all' && !selectableTopics.include
   const menu=document.getElementById(id);
   menu.hidden=false;
   document.title=menu.querySelector('h1').textContent+' | הכנה למבחן 2';
-} else if (/^(?:[1-6]|mixed)$/.test(selectedExam || '')) {
+} else if (/^(?:[1-7]|mixed)$/.test(selectedExam || '')) {
   startExercise();
 } else {
   document.getElementById('exercise').hidden=true;
